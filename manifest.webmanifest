@@ -1,0 +1,18 @@
+{
+  "name": "Spelletjes",
+  "short_name": "Spelletjes",
+  "description": "Alle spelletjes op één plek",
+  "lang": "nl",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffd27a",
+  "theme_color": "#ffb74d",
+  "icons": [
+    { "src": "/icons/portal-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/portal-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/portal-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

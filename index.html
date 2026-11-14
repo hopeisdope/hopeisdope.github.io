@@ -1,31 +1,131 @@
 <!doctype html>
-<html>
+<html lang="nl">
 <head>
-<meta charset="utf-8">
-<title>Untitled Document</title>
-</head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Spelletjes</title>
+  <meta name="theme-color" content="#ffb74d">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Spelletjes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #ffd27a 0%, #ff9a8b 60%, #ff7aa2 100%) fixed;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+               max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      overflow-x: hidden;
+    }
+    h1 {
+      margin: 0 0 4vmin;
+      font-size: clamp(32px, 7vmin, 64px);
+      letter-spacing: 0.02em;
+      text-shadow: 0 4px 0 rgba(150, 40, 60, 0.35);
+    }
+    h1 span { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+    h1 span:nth-child(2) { animation-delay: 0.3s; }
+    @keyframes bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
 
+    .games {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 4vmin, 40px);
+      width: min(100%, 1100px);
+    }
+    .game {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: clamp(14px, 2.5vmin, 24px);
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #4a2a1a;
+      text-decoration: none;
+      box-shadow: 0 10px 0 rgba(150, 40, 60, 0.25), 0 18px 30px rgba(0, 0, 0, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      touch-action: manipulation;
+    }
+    .game:active {
+      transform: translateY(8px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(150, 40, 60, 0.25), 0 6px 12px rgba(0, 0, 0, 0.12);
+    }
+    .game img {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 24px;
+      display: block;
+      pointer-events: none;
+    }
+    .game span {
+      font-weight: 800;
+      font-size: clamp(18px, 3.2vmin, 30px);
+    }
+
+    /* Telefoon rechtop: onder elkaar, plaatje naast de naam */
+    @media (max-width: 600px) and (orientation: portrait) {
+      .games { grid-template-columns: 1fr; max-width: 420px; }
+      .game { flex-direction: row; gap: 18px; }
+      .game img { width: 110px; flex: none; }
+      .game span { font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      h1 span { animation: none; }
+      .game { transition: none; }
+    }
+  </style>
+</head>
 <body>
-<h2><a name="_Toc57043306">Vanja&rsquo;s brood</a></h2>
-<p>Voor 4-6 personen</p>
-<h3>Ingredients </h3>
-<ul>
-  <li>1 wit brood (het liefst vierkant)</li>
-  <li>1,5 dl zure room</li>
-  <li>1,5 dl mayonaise</li>
-  <li>7 hardgekookte eieren, fijngesneden</li>
-  <li>Bieslook</li>
-  <li>300 gr hamblokjes</li>
-  <li>Zout, peper limoensap</li>
-</ul>
-<h3>Steps</h3>
-<ul>
-  <li>Verwarm de oven voor op 200°C.</li>
-  <li>Kook de eieren, laat ze afkoelen en snij ze in  kleine blokjes.</li>
-  <li>Mix de zure room met de mayonaise. Mix hierbij  de eieren, hamblokjes, fijngehakte bieslook samen met peper, zout en limoensap.</li>
-  <li>Snij het brood in sneetjes, maar niet helemaal door.  Doe het brood in een ovenschaal en verdeel de vulling tussen de sneetjes.</li>
-  <li>Vulling de over is kan langs het brood worden  gelegd.</li>
-  <li>Bak 20 minuten af in de oven.</li>
-</ul>
+  <h1><span>🎮</span> Spelletjes <span>⭐</span></h1>
+
+  <ul class="games">
+    <li>
+      <a class="game" href="/LuMi2D/" aria-label="LuMi2d, racen">
+        <img src="/icons/lumi2d.png" alt="">
+        <span>LuMi2d</span>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="/DozenDoolhof/" aria-label="Dozendoolhof, dozen schuiven">
+        <img src="/icons/dozendoolhof.png" alt="">
+        <span>Dozendoolhof</span>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="/RekenWereld/" aria-label="RekenWereld, rekenen">
+        <img src="/icons/rekenwereld.png" alt="">
+        <span>RekenWereld</span>
+      </a>
+    </li>
+  </ul>
+
+  <script>
+    // Kleine service worker zodat de startpagina ook offline opent.
+    // De spellen hebben elk hun eigen service worker met een smallere scope;
+    // die gaat voor binnen het spel, dus deze zit ze niet in de weg.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
