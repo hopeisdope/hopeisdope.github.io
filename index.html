@@ -46,7 +46,7 @@
       margin: 0;
       padding: 0;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(16px, 4vmin, 40px);
       width: min(100%, 1100px);
     }
@@ -78,6 +78,11 @@
     .game span {
       font-weight: 800;
       font-size: clamp(18px, 3.2vmin, 30px);
+    }
+
+    /* Smallere schermen (tablet rechtop): twee per rij */
+    @media (max-width: 900px) {
+      .games { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
     }
 
     /* Telefoon rechtop: onder elkaar, plaatje naast de naam */
@@ -113,6 +118,12 @@
       <a class="game" href="/RekenWereld/" aria-label="RekenWereld, rekenen">
         <img src="/icons/rekenwereld.png" alt="">
         <span>RekenWereld</span>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="/Kleurenbus/" aria-label="Kleurenbus, bussen en kleuren">
+        <img src="/icons/kleurenbus.png" alt="">
+        <span>Kleurenbus</span>
       </a>
     </li>
   </ul>
