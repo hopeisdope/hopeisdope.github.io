@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; height: 100%; }
+    html, body { margin: 0; }
     body {
       font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
       background: linear-gradient(180deg, #ffd27a 0%, #ff9a8b 60%, #ff7aa2 100%) fixed;
@@ -23,6 +23,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      min-height: 100vh;
       min-height: 100dvh;
       padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
                max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
@@ -46,9 +47,11 @@
       margin: 0;
       padding: 0;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(16px, 4vmin, 40px);
-      width: min(100%, 1100px);
+      /* Liggend: drie per rij, twee rijen. De breedte volgt de hoogte, zodat alles in beeld past. */
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 4vmin, 30px);
+      width: min(100%, 1100px, max(480px, 150vh - 376px));
+      width: min(100%, 1100px, max(480px, 150dvh - 376px));
     }
     .game {
       display: flex;
@@ -80,17 +83,13 @@
       font-size: clamp(18px, 3.2vmin, 30px);
     }
 
-    /* Smallere schermen (tablet rechtop): twee per rij */
-    @media (max-width: 900px) {
-      .games { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
-    }
-
-    /* Telefoon rechtop: onder elkaar, plaatje naast de naam */
-    @media (max-width: 600px) and (orientation: portrait) {
-      .games { grid-template-columns: 1fr; max-width: 420px; }
-      .game { flex-direction: row; gap: 18px; }
-      .game img { width: 110px; flex: none; }
-      .game span { font-size: 24px; }
+    /* Rechtop: twee per rij, drie rijen */
+    @media (orientation: portrait) {
+      .games {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(100%, 760px, max(300px, 66.7vh - 216px));
+        width: min(100%, 760px, max(300px, 66.7dvh - 216px));
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       h1 span { animation: none; }
@@ -118,6 +117,18 @@
       <a class="game" href="/RekenWereld/" aria-label="RekenWereld, rekenen">
         <img src="/icons/rekenwereld.png" alt="">
         <span>RekenWereld</span>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="/TaalWereld/" aria-label="TaalWereld, letters en lezen">
+        <img src="/icons/taalwereld.png" alt="">
+        <span>TaalWereld</span>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="/Galgje/" aria-label="Galgje, woorden raden">
+        <img src="/icons/galgje.png" alt="">
+        <span>Galgje</span>
       </a>
     </li>
     <li>

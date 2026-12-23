@@ -1,13 +1,15 @@
 // Service worker voor de startpagina (scope "/").
 // Bemoeit zich alleen met de eigen bestanden van de portal; alle andere verzoeken
 // (de spellen, die elk hun eigen service worker hebben) gaan ongemoeid door.
-const VERSION = 'portal-v2';
+const VERSION = 'portal-v3';
 const FILES = [
   '/',
   '/manifest.webmanifest',
   '/icons/lumi2d.png',
   '/icons/dozendoolhof.png',
   '/icons/rekenwereld.png',
+  '/icons/taalwereld.png',
+  '/icons/galgje.png',
   '/icons/kleurenbus.png',
   '/icons/favicon.png',
   '/icons/apple-touch-icon.png',
